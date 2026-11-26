@@ -17,14 +17,22 @@ Unity 4.x era, by the project's own evidence: UnityScript (`.js`) files —
 discontinued in 2018 — Visual Studio 2008-format solution files, and no
 `ProjectVersion.txt`, which this era of Unity didn't write.
 
-## What it appears to be
+## What it is
 
-A first-person adventure prototype, and the developed sibling of
-`Adventure`: its own C# scripts at the Assets root — `PlayerMain.cs`,
-`PlayerInput.cs`, `Inventory.cs`, `EndZone.cs`, `SayNorth.cs` — plus
-Models, Prefabs, and one scene. An inventory system, a win condition,
-and room-and-direction navigation (`SayNorth`): an adventure game
-finding its shape.
+A first-person adventure toolbox — one main scene and a ring of mechanic
+experiments around a working core:
+
+- `Inventory.cs` is real and finished-feeling: a list of carried items
+  cycled with the mouse scroll wheel.
+- Around it, prefab-sized experiments, each in its own folder: a `Portal`
+  (collision detection in place — its success message is "Yay, I was hit
+  by something!"), a `Ladder`, a `Magnet`, a flickering `Torch`, a
+  disappearing sphere, opening gates, and ceilings that hide and show
+  as you move between rooms.
+- `SayNorth.cs` drives an in-world TextMesh signpost that reads NORTH —
+  a compass marker standing in the scene itself.
+- Some pieces are still shells (`PlayerMain.cs` is an empty template),
+  which is the honest state of a toolbox mid-assembly.
 
 139 files, ~10 MB.
 
