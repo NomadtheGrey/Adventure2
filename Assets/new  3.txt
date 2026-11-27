@@ -1,0 +1,14 @@
+ToDo:
+Create Win Condition
+Create Lose Condition
+
+Insert functionality
+Chalice
+Magnet
+Ladder/Bridge
+Keys - DONE
+
+Entities
+Bat
+Dragons
+
