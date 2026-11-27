@@ -44,3 +44,9 @@ Rules of the transcription:
   than error-by-error. Note, observed not fixed: Item.OnCollisionEnter
   adds the item's OWN gameObject to CollidedObjects twice - that was the
   original behaviour and stays until Adam rules on it.
+
+- 2026-11-27 (layer 3) - CombineChildren.cs: the string-based
+  GetComponent/AddComponent overloads (removed from Unity) replaced
+  with the generic forms. These were in the same file as the layer-2
+  fixes and should have been caught in the same pass - the whole file
+  has since been read end to end; nothing else in it uses a removed API.

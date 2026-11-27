@@ -59,8 +59,8 @@ public class CombineChildren : MonoBehaviour {
 				// Make sure we have a mesh filter & renderer
 				if (GetComponent(typeof(MeshFilter)) == null)
 					gameObject.AddComponent(typeof(MeshFilter));
-				if (!GetComponent("MeshRenderer"))
-					gameObject.AddComponent("MeshRenderer");
+				if (!GetComponent<MeshRenderer>())
+					gameObject.AddComponent<MeshRenderer>();
 	
 				MeshFilter filter = (MeshFilter)GetComponent(typeof(MeshFilter));
 				filter.mesh = MeshCombineUtility.Combine(instances, generateTriangleStrips);
@@ -77,7 +77,7 @@ public class CombineChildren : MonoBehaviour {
 				go.transform.localRotation = Quaternion.identity;
 				go.transform.localPosition = Vector3.zero;
 				go.AddComponent(typeof(MeshFilter));
-				go.AddComponent("MeshRenderer");
+				go.AddComponent<MeshRenderer>();
 				go.GetComponent<Renderer>().material = (Material)de.Key;
 				MeshFilter filter = (MeshFilter)go.GetComponent(typeof(MeshFilter));
 				filter.mesh = MeshCombineUtility.Combine(instances, generateTriangleStrips);
