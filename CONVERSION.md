@@ -35,3 +35,12 @@ Rules of the transcription:
   push (031c792): both scripts carried the fixes in. Unity's own API
   Updater also modernized `targetGameObject.animation.Play()` to
   `GetComponent<Animation>().Play()` in ActivateTrigger during the hops.
+
+- 2026-11-27 (later still) - Second error layer, the removed component
+  shortcuts (`collider`, `rigidbody`, `renderer` as built-in properties,
+  deleted in Unity 5): replaced with `GetComponent<...>()` in Item.cs,
+  Ladder.cs, Inventory.cs (project code) and CombineChildren.cs,
+  MouseLook.cs (Standard Assets). Swept project-wide in one pass rather
+  than error-by-error. Note, observed not fixed: Item.OnCollisionEnter
+  adds the item's OWN gameObject to CollidedObjects twice - that was the
+  original behaviour and stays until Adam rules on it.

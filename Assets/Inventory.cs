@@ -63,7 +63,7 @@ public class Inventory : MonoBehaviour
 			}
 			*/
 			/*
-				itemGO.renderer.enabled = true;
+				itemGO.GetComponent<Renderer>().enabled = true;
 				foreach (Transform child in transform)
 				{
 					
