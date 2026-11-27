@@ -30,3 +30,8 @@ Rules of the transcription:
     has no .meta files, so scene/prefab usage cannot be ruled out from
     the repo alone.
   Status after fixes: awaiting pull + recompile check in the editor.
+
+- 2026-11-27 (later) - Fixes confirmed in Adam's "Updated to Unity 6"
+  push (031c792): both scripts carried the fixes in. Unity's own API
+  Updater also modernized `targetGameObject.animation.Play()` to
+  `GetComponent<Animation>().Play()` in ActivateTrigger during the hops.
