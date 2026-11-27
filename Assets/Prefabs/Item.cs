@@ -70,10 +70,10 @@ public class Item : MonoBehaviour
 	void OnCollisionEnter(Collision collision)
 	{
 		
-		if (CollidedObjects.Contains(collider.gameObject))
+		if (CollidedObjects.Contains(GetComponent<Collider>().gameObject))
 			return;
-		CollidedObjects.Add(collider.gameObject);
-		CollidedObjects.Add(rigidbody.gameObject);
+		CollidedObjects.Add(GetComponent<Collider>().gameObject);
+		CollidedObjects.Add(GetComponent<Rigidbody>().gameObject);
 		//collider.gameObject.GetComponent<Inventory>() != null)
 	   // PickMeUp();
 	}
@@ -83,7 +83,7 @@ public class Item : MonoBehaviour
 		//if (!renderer==null) renderer.enabled = false;
 		//if (!meshRenderer == null) 
 		meshRenderer.enabled = false;
-		collider.enabled = false;
+		GetComponent<Collider>().enabled = false;
 		transform.parent = pickerUpper;
 		/*
 		foreach (Transform  child in transform )

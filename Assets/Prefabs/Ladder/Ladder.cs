@@ -103,7 +103,7 @@ public class Ladder : MonoBehaviour
 		{
 			Vector3 testPoint = hitInfo[i].point + direction;
 		    GameObject tempHitToken = (GameObject) Instantiate(debugHitToken, hitInfo[i].point, Quaternion.identity);
-            tempHitToken.renderer.material.SetColor("_Color", colorFromPoint);
+            tempHitToken.GetComponent<Renderer>().material.SetColor("_Color", colorFromPoint);
 			debugRays.Add(new Ray(new Vector3(0,40,0),hitInfo[i].point));
 			if (Physics.Raycast(testPoint, Vector3.down, 3)) return hitInfo[i];
 		}
