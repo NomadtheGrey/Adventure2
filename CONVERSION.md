@@ -50,3 +50,20 @@ Rules of the transcription:
   with the generic forms. These were in the same file as the layer-2
   fixes and should have been caught in the same pass - the whole file
   has since been read end to end; nothing else in it uses a removed API.
+
+- 2026-11-27 (meta heal) - Regenerated all 150 .meta files under the root
+  copy's `Assets/` with their ORIGINAL Unity 4 GUIDs, recovered from the
+  Box Library's `guidmapper` (151 guidToPath pairs, Unity 4.3.3f1).
+  GUID string form settled empirically: the serialized GUID bytes with
+  each byte's nibbles swapped - cross-checked three ways (Library/metadata
+  filenames plus the internal guid+path inside two downloaded metadata
+  files; the known builtin GUID 0000000000000000e000000000000000, which
+  only emerges under that transform; MainScene.unity's external-reference
+  table, whose 57 GUID byte strings match guidmapper exactly).
+  Coverage: 150/150 assets (114 files + 36 folders) got a recovered GUID,
+  0 had none. One guidmapper entry was left over: `Assets/Models/Portal`,
+  an orphan with no asset in the archive. Importer blocks were kept from
+  the Unity 6 import (only the guid line changed), so import settings are
+  preserved, not reset to defaults. No .cs files touched, nothing under
+  `old/` touched. To use: pull, delete the local `Library/` folder, reopen
+  in Unity 6, and count healed vs still-Missing references in MainScene.
