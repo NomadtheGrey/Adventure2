@@ -1,6 +1,6 @@
 # Conversion log
 
-Status: **not started.**
+Status: **in progress** - Unity 5.6 hop done locally 2026-11-27; Unity 6 compile fixes below.
 
 The as-found Unity 4.x project lives in `old/` (also tagged `as-found` at
 the commit that holds it in its original layout). The modern transcription
@@ -14,3 +14,19 @@ Rules of the transcription:
   noted here, with anything that was dropped or rewritten and why.
 - Done means: opens with zero console errors, the main scene plays,
   and a build runs.
+
+## Log
+
+- 2026-11-27 - Opened in Unity 5.6 (format upgrade, hop 1), then Unity 6.
+  Unity 6 stopped in Safe Mode with 5 compile errors, all in stock
+  Standard Assets scripts (none in the project's own code):
+  - `ActivateTrigger.cs`: `GameObject.active` assignments (removed API)
+    replaced with `SetActive(true/false)`.
+  - `MeshCombineUtility.cs`: triangle-strip path removed - the Mesh
+    triangle-strip API no longer exists in Unity. `Combine()` now always
+    uses its triangle path, which produces the same combined mesh;
+    `generateStrips` is accepted and ignored. File kept (rather than
+    deleted with its caller `CombineChildren.cs`) because this archive
+    has no .meta files, so scene/prefab usage cannot be ruled out from
+    the repo alone.
+  Status after fixes: awaiting pull + recompile check in the editor.

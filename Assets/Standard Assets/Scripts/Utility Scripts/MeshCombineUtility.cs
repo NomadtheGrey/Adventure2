@@ -10,49 +10,28 @@ public class MeshCombineUtility {
 		public Matrix4x4 transform;
 	}
 	
+	// Conversion patch (2026-11-27): triangle strips were removed from
+	// Unity's Mesh API, so the strip path is gone. The generateStrips
+	// parameter is still accepted but ignored - the triangle path below
+	// produces the same combined mesh; strips were only an optimization.
 	public static Mesh Combine (MeshInstance[] combines, bool generateStrips)
 	{
 		int vertexCount = 0;
 		int triangleCount = 0;
-		int stripCount = 0;
 		foreach( MeshInstance combine in combines )
 		{
 			if (combine.mesh)
 			{
 				vertexCount += combine.mesh.vertexCount;
-				
-				if (generateStrips)
-				{
-					// SUBOPTIMAL FOR PERFORMANCE
-					int curStripCount = combine.mesh.GetTriangleStrip(combine.subMeshIndex).Length;
-					if (curStripCount != 0)
-					{
-						if( stripCount != 0 )
-						{
-							if ((stripCount & 1) == 1 )
-								stripCount += 3;
-							else
-								stripCount += 2;
-						}
-						stripCount += curStripCount;
-					}
-					else
-					{
-						generateStrips = false;
-					}
-				}
 			}
 		}
 		
-		// Precomputed how many triangles we need instead
-		if (!generateStrips)
+		// Precompute how many triangles we need
+		foreach( MeshInstance combine in combines )
 		{
-			foreach( MeshInstance combine in combines )
+			if (combine.mesh)
 			{
-				if (combine.mesh)
-				{
-					triangleCount += combine.mesh.GetTriangles(combine.subMeshIndex).Length;
-				}
+				triangleCount += combine.mesh.GetTriangles(combine.subMeshIndex).Length;
 			}
 		}
 		
@@ -64,7 +43,6 @@ public class MeshCombineUtility {
 		Color[] colors = new Color[vertexCount];
 		
 		int[] triangles = new int[triangleCount];
-		int[] strip = new int[stripCount];
 		
 		int offset;
 		
@@ -119,39 +97,11 @@ public class MeshCombineUtility {
 		}
 		
 		int triangleOffset=0;
-		int stripOffset=0;
 		int vertexOffset=0;
 		foreach( MeshInstance combine in combines )
 		{
 			if (combine.mesh)
 			{
-				if (generateStrips)
-				{
-					int[] inputstrip = combine.mesh.GetTriangleStrip(combine.subMeshIndex);
-					if (stripOffset != 0)
-					{
-						if ((stripOffset & 1) == 1)
-						{
-							strip[stripOffset+0] = strip[stripOffset-1];
-							strip[stripOffset+1] = inputstrip[0] + vertexOffset;
-							strip[stripOffset+2] = inputstrip[0] + vertexOffset;
-							stripOffset+=3;
-						}
-						else
-						{
-							strip[stripOffset+0] = strip[stripOffset-1];
-							strip[stripOffset+1] = inputstrip[0] + vertexOffset;
-							stripOffset+=2;
-						}
-					}
-					
-					for (int i=0;i<inputstrip.Length;i++)
-					{
-						strip[i+stripOffset] = inputstrip[i] + vertexOffset;
-					}
-					stripOffset += inputstrip.Length;
-				}
-				else
 				{
 					int[]  inputtriangles = combine.mesh.GetTriangles(combine.subMeshIndex);
 					for (int i=0;i<inputtriangles.Length;i++)
@@ -173,10 +123,7 @@ public class MeshCombineUtility {
 		mesh.uv = uv;
 		mesh.uv1 = uv1;
 		mesh.tangents = tangents;
-		if (generateStrips)
-			mesh.SetTriangleStrip(strip, 0);
-		else
-			mesh.triangles = triangles;
+		mesh.triangles = triangles;
 		
 		return mesh;
 	}
